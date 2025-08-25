@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Aplikasi Sekolah</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {font-family: Arial, sans-serif; margin:0;}
+    header {background:#2E86C1; color:white; padding:15px; text-align:center;}
+    nav {background:#f4f4f4; display:flex; flex-wrap:wrap; gap:8px; padding:10px;}
+    nav button {padding:10px 16px; border:none; border-radius:6px; cursor:pointer; background:#2E86C1; color:white;}
+    nav button:hover {background:#1B4F72;}
+    section {display:none; padding:20px;}
+    section.active {display:block;}
+    input, textarea {padding:8px; margin:6px 0; width:100%; border:1px solid #ccc; border-radius:6px;}
+    table {width:100%; border-collapse:collapse; margin-top:10px;}
+    th, td {border:1px solid #ddd; padding:8px; text-align:left;}
+    th {background:#f2f2f2;}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>web madam lidya jernih</h1>
+  <p>PAK KRISTEN</p>
+</header>
+
+<nav>
+
+  
+  <button onclick="show('pemimpin')">pemimpin</button>
+  <button onclick="show('absensi')">Absensi</button>
+  <button onclick="show('materi')">Materi</button>
+  <button onclick="show('nilai')">Nilai</button>
+  <button onclick="show('pengumuman')">Pengumuman</button>
+</nav>
+
+<!-- Dashboard -->
+<section id="dashboard" class="active">
+  <h2>Selamat Datang belajar alkitab bersama ibu lidya jernih</h2>
+  <p>jangan lupa membaca alkitab ya, karena itu seperti pelita menuntun hidupmu</p>
+</section>
+
+<!-- Data Siswa -->
+<section id="siswa">
+  <h2>Data Siswa</h2>
+  <input type="text" id="namaSiswa" placeholder="Nama siswa">
+  <input type="text" id="kelasSiswa" placeholder="Kelas">
+  <button onclick="tambahSiswa()">Tambah Siswa</button>
+  <table>
+    <thead><tr><th>Nama</th><th>Kelas</th></tr></thead>
+    <tbody id="tabelSiswa"></tbody>
+  </table>
+</section>
+
+<!-- Data Guru -->
+<section id="guru">
+  <h2>Data Guru</h2>
+  <input type="text" id="namaGuru" placeholder="Nama guru">
+  <input type="text" id="mapelGuru" placeholder="Mata pelajaran">
+  <button onclick="tambahGuru()">Tambah Guru</button>
+  <table>
+    <thead><tr><th>Nama</th><th>Mapel</th></tr></thead>
+    <tbody id="tabelGuru"></tbody>
+  </table>
+</section>
+
+<!-- Absensi -->
+<section id="absensi">
+  <h2>Absensi Siswa</h2>
+  <input type="text" id="absenNama" placeholder="Nama siswa">
+  <button onclick="tambahAbsensi()">Hadir</button>
+  <table>
+    <thead><tr><th>Nama</th><th>Status</th></tr></thead>
+    <tbody id="tabelAbsensi"></tbody>
+  </table>
+</section>
+
+<!-- Materi -->
+<section id="materi">
+  <h2>Materi Pelajaran</h2>
+  <input type="text" id="judulMateri" placeholder="Judul materi">
+  <textarea id="isiMateri" rows="4" placeholder="Isi materi"></textarea>
+  <button onclick="simpanMateri()">Simpan Materi</button>
+  <ul id="daftarMateri"></ul>
+</section>
+
+<!-- Nilai -->
+<section id="nilai">
+  <h2>Nilai Siswa</h2>
+  <input type="text" id="nilaiNama" placeholder="Nama siswa">
+  <input type="number" id="nilaiAngka" placeholder="Nilai">
+  <button onclick="simpanNilai()">Simpan Nilai</button>
+  <table>
+    <thead><tr><th>Nama</th><th>Nilai</th></tr></thead>
+    <tbody id="tabelNilai"></tbody>
+  </table>
+</section>
+
+<!-- Pengumuman -->
+<section id="pengumuman">
+  <h2>Pengumuman</h2>
+  <textarea id="isiPengumuman" rows="3" placeholder="Tulis pengumuman..."></textarea>
+  <button onclick="simpanPengumuman()">Simpan</button>
+  <ul id="daftarPengumuman"></ul>
+</section>
+
+<script>
+  function show(id) {
+    document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+  }
+
+  // ==== Data Siswa ====
+  function tambahSiswa() {
+    let nama = document.getElementById("namaSiswa").value;
+    let kelas = document.getElementById("kelasSiswa").value;
+    if(!nama||!kelas) return alert("Lengkapi data!");
+    let siswa = JSON.parse(localStorage.getItem("siswa"))||[];
+    siswa.push({nama,kelas});
+    localStorage.setItem("siswa",JSON.stringify(siswa));
+    tampilSiswa();
+    document.getElementById("namaSiswa").value="";
+    document.getElementById("kelasSiswa").value="";
+  }
+  function tampilSiswa(){
+    let siswa = JSON.parse(localStorage.getItem("siswa"))||[];
+    let tbody=document.getElementById("tabelSiswa");
+    tbody.innerHTML="";
+    siswa.forEach(s=>{
+      let tr=document.createElement("tr");
+      tr.innerHTML=`<td>${s.nama}</td><td>${s.kelas}</td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // ==== Data Guru ====
+  function tambahGuru() {
+    let nama = document.getElementById("namaGuru").value;
+    let mapel = document.getElementById("mapelGuru").value;
+    if(!nama||!mapel) return alert("Lengkapi data!");
+    let guru = JSON.parse(localStorage.getItem("guru"))||[];
+    guru.push({nama,mapel});
+    localStorage.setItem("guru",JSON.stringify(guru));
+    tampilGuru();
+    document.getElementById("namaGuru").value="";
+    document.getElementById("mapelGuru").value="";
+  }
+  function tampilGuru(){
+    let guru = JSON.parse(localStorage.getItem("guru"))||[];
+    let tbody=document.getElementById("tabelGuru");
+    tbody.innerHTML="";
+    guru.forEach(g=>{
+      let tr=document.createElement("tr");
+      tr.innerHTML=`<td>${g.nama}</td><td>${g.mapel}</td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // ==== Absensi ====
+  function tambahAbsensi(){
+    let nama=document.getElementById("absenNama").value;
+    if(!nama) return alert("Isi nama!");
+    let absensi=JSON.parse(localStorage.getItem("absensi"))||[];
+    absensi.push({nama,status:"Hadir"});
+    localStorage.setItem("absensi",JSON.stringify(absensi));
+    tampilAbsensi();
+    document.getElementById("absenNama").value="";
+  }
+  function tampilAbsensi(){
+    let absensi=JSON.parse(localStorage.getItem("absensi"))||[];
+    let tbody=document.getElementById("tabelAbsensi");
+    tbody.innerHTML="";
+    absensi.forEach(a=>{
+      let tr=document.createElement("tr");
+      tr.innerHTML=`<td>${a.nama}</td><td>${a.status}</td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // ==== Materi ====
+  function simpanMateri(){
+    let judul=document.getElementById("judulMateri").value;
+    let isi=document.getElementById("isiMateri").value;
+    if(!judul||!isi) return alert("Lengkapi!");
+    let materi=JSON.parse(localStorage.getItem("materi"))||[];
+    materi.push({judul,isi});
+    localStorage.setItem("materi",JSON.stringify(materi));
+    tampilMateri();
+    document.getElementById("judulMateri").value="";
+    document.getElementById("isiMateri").value="";
+  }
+  function tampilMateri(){
+    let materi=JSON.parse(localStorage.getItem("materi"))||[];
+    let ul=document.getElementById("daftarMateri");
+    ul.innerHTML="";
+    materi.forEach(m=>{
+      let li=document.createElement("li");
+      li.textContent=m.judul+" - "+m.isi;
+      ul.appendChild(li);
+    });
+  }
+
+  // ==== Nilai ====
+  function simpanNilai(){
+    let nama=document.getElementById("nilaiNama").value;
+    let nilai=document.getElementById("nilaiAngka").value;
+    if(!nama||!nilai) return alert("Lengkapi!");
+    let daftar=JSON.parse(localStorage.getItem("nilai"))||[];
+    daftar.push({nama,nilai});
+    localStorage.setItem("nilai",JSON.stringify(daftar));
+    tampilNilai();
+    document.getElementById("nilaiNama").value="";
+    document.getElementById("nilaiAngka").value="";
+  }
+  function tampilNilai(){
+    let daftar=JSON.parse(localStorage.getItem("nilai"))||[];
+    let tbody=document.getElementById("tabelNilai");
+    tbody.innerHTML="";
+    daftar.forEach(n=>{
+      let tr=document.createElement("tr");
+      tr.innerHTML=`<td>${n.nama}</td><td>${n.nilai}</td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // ==== Pengumuman ====
+  function simpanPengumuman(){
+    let isi=document.getElementById("isiPengumuman").value;
+    if(!isi) return alert("Isi pengumuman!");
+    let list=JSON.parse(localStorage.getItem("pengumuman"))||[];
+    list.push(isi);
+    localStorage.setItem("pengumuman",JSON.stringify(list));
+    tampilPengumuman();
+    document.getElementById("isiPengumuman").value="";
+  }
+  function tampilPengumuman(){
+    let list=JSON.parse(localStorage.getItem("pengumuman"))||[];
+    let ul=document.getElementById("daftarPengumuman");
+    ul.innerHTML="";
+    list.forEach(p=>{
+      let li=document.createElement("li");
+      li.textContent=p;
+      ul.appendChild(li);
+    });
+  }
+
+  // tampilkan data saat load
+  tampilSiswa(); tampilGuru(); tampilAbsensi(); tampilMateri(); tampilNilai(); tampilPengumuman();
+</script>
+
+</body>
+</html>
